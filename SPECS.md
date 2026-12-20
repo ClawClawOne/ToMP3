@@ -2,7 +2,7 @@
 
 App macOS native SwiftUI : convertir des fichiers FLAC en MP3 avec réglage de qualité, ou un dossier d'album entier en MP3 propres (tags ID3 complets, pochette, arborescence Artiste/Album). Mockups : `mockups/index.html` (5 écrans : Vide, Liste groupée par album, En cours, Terminé, Aperçu album §5.5). L'écran 6 (feuille « Métadonnées en ligne », §5.6) reste à maquetter.
 
-**État.** v1.3 : l'app est implémentée (usage personnel, hors Store). Les décisions prises et les écarts avec cette spec sont dans §14. **Historique.** v1.1 : import d'albums (dossiers, listes, sélections mixtes). Ajouts : US8-US16, F8-F15, §5.5 (Aperçu album), §6.1 (modèles et services album), §7.1 (sandbox dossiers), A14-A31, §11.1 (fixtures album), jalon M3b, questions 11-18. 
+**État.** v1.3 : l'app est implémentée (usage personnel, hors Store), open source sous licence MIT. Les décisions prises et les écarts avec cette spec sont dans §14. **Historique.** v1.1 : import d'albums (dossiers, listes, sélections mixtes). Ajouts : US8-US16, F8-F15, §5.5 (Aperçu album), §6.1 (modèles et services album), §7.1 (sandbox dossiers), A14-A31, §11.1 (fixtures album), jalon M3b, questions 11-18. 
 **v1.2** : métadonnées en ligne (MusicBrainz et Cover Art Archive) dans la v1. Ajouts : US17-US22, F16-F27, §5.6 (feuille Métadonnées en ligne), §6.2 (modèles et services en ligne), §7.2 (réseau, ATS, entitlement), A32-A52, §11.2 (fixtures et mocks `URLProtocol`), jalon M3c, questions 19-24. La question 12 est réécrite (MusicBrainz n'est plus hors v1). AcoustID/Chromaprint est tranché : v2 (F27). Les numéros existants sont inchangés.
 
 ## 1. Objectif et non-objectifs
@@ -577,7 +577,7 @@ ToMP3/
 - **Décision.** LAME 3.100 en bibliothèque dynamique embarquée (`Contents/Frameworks`, `install_name @rpath`) ; décodage FLAC par AVFoundation. ffmpeg écarté (poids, risque GPL, sous-processus en sandbox).
 - **Encodeur MP3.** Core Audio / AVFoundation décodent le MP3 et le FLAC mais n'offrent aucun encodeur MP3 (`AVAudioFile`, `AVAudioConverter`, `afconvert`) : LAME est donc nécessaire. À reconfirmer au jour 1 sur la version de macOS ciblée.
 - **Build.** `build-lame.sh` : compile `arm64` et `x86_64` (`--disable-nasm` si besoin, `--host` adapté), `lipo`, puis `xcodebuild -create-xcframework`.
-- **Licence.** LGPL 2.1 respectée par lien dynamique remplaçable, mention dans « À propos », texte de licence embarqué, lien et offre de sources. Brevets MP3 expirés (2017).
+- **Licence.** Code de l'app : MIT. LAME : LGPL 2.1, respectée par lien dynamique remplaçable (en v1.3 le lien est statique, usage personnel : à revoir avant toute distribution de binaire), mention dans « À propos », texte de licence embarqué, lien et offre de sources. Brevets MP3 expirés (2017).
 - **Signature et notarisation.** Developer ID, Hardened Runtime, signature de la dylib avant l'app (même Team ID), `notarytool` puis `stapler`, DMG. Vérification : `codesign --verify --deep --strict`, `spctl -a -vv`.
 - **Sandbox, entitlements.** `com.apple.security.app-sandbox`, `com.apple.security.files.user-selected.read-write`, `com.apple.security.files.bookmarks.app-scope`. `com.apple.security.network.client` (client sortant seulement, uniquement pour les métadonnées en ligne, §7.2) ; pas de `network.server`. Aucun sous-processus (`fpcalc` exclu en v1, F27).
 - **Mac App Store.** Possible après v1.0 (même sandbox).
@@ -802,7 +802,8 @@ Cette section prime sur le reste du document en cas de divergence.
 | Question | Décision |
 |---|---|
 | 2. Version ID3 | v2.3 en UTF-16 par défaut (compatibilité maximale), v2.4 en option (`ID3Version`). |
-| 5. Distribution | Usage personnel uniquement : pas de Mac App Store, pas de sandbox, signature locale (« Sign to Run Locally »). La question LGPL de la distribution est reportée. |
+| 5. Distribution | Usage personnel d'abord : pas de Mac App Store, pas de sandbox, signature locale (« Sign to Run Locally »). Aucun binaire n'est publié ; le code source l'est (voir ci-dessous). |
+| Licence et dépôt | Projet open source : code sous licence MIT, dépôt public `https://github.com/ClawClawOne/ToMP3`. LAME (LGPL 2.1) et libFLAC (BSD) restent des dépendances externes, non incluses. Qui distribue un binaire lié statiquement à LAME doit respecter la LGPL (§7). |
 | 11. Tags | `ID3Writer` et parseur FLAC maison, sans TagLib. |
 | 19. Contact User-Agent | URL du dépôt `https://github.com/ClawClawOne/ToMP3`, surchargeable par la clé `ToMP3ContactURL` de l'`Info.plist`. |
 | 20. Seuils de scoring | Valeurs de la spec conservées (80 de score, 15 points d'avance). À calibrer sur de vraies bibliothèques. |
