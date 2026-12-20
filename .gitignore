@@ -1,0 +1,7 @@
+.DS_Store
+build/
+testdata/
+ToMP3App/ToMP3.xcodeproj/
+xcuserdata/
+*.xcuserstate
+DerivedData/

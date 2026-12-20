@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToMP3 – Maquettes UI</title>
+<style>
+:root{--bg:#ececec;--win:rgba(246,246,246,.92);--bar:rgba(236,236,236,.9);--fg:#1d1d1f;--mute:#6e6e73;--line:rgba(0,0,0,.1);--card:#fff;--fill:rgba(0,0,0,.06);--accent:#007aff;--accentfg:#fff;--ok:#28a745;--shadow:0 20px 50px rgba(0,0,0,.22),0 0 0 .5px rgba(0,0,0,.25);--seg:rgba(0,0,0,.07);--segon:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111;--win:rgba(38,38,40,.94);--bar:rgba(48,48,50,.94);--fg:#f5f5f7;--mute:#98989d;--line:rgba(255,255,255,.1);--card:#2c2c2e;--fill:rgba(255,255,255,.1);--accent:#0a84ff;--ok:#30d158;--shadow:0 20px 50px rgba(0,0,0,.6),0 0 0 .5px rgba(255,255,255,.18);--seg:rgba(255,255,255,.1);--segon:#636366}}
+:root[data-theme=dark]{--bg:#111;--win:rgba(38,38,40,.94);--bar:rgba(48,48,50,.94);--fg:#f5f5f7;--mute:#98989d;--line:rgba(255,255,255,.1);--card:#2c2c2e;--fill:rgba(255,255,255,.1);--accent:#0a84ff;--ok:#30d158;--shadow:0 20px 50px rgba(0,0,0,.6),0 0 0 .5px rgba(255,255,255,.18);--seg:rgba(255,255,255,.1);--segon:#636366}
+*{box-sizing:border-box;margin:0}
+body{font:13px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;background:var(--bg);color:var(--fg);padding:28px;-webkit-font-smoothing:antialiased}
+header{display:flex;justify-content:space-between;align-items:center;max-width:1320px;margin:0 auto 24px}
+h1{font-size:17px;font-weight:600}
+.theme{display:flex;background:var(--seg);border-radius:8px;padding:2px}
+.theme button{border:0;background:none;color:var(--fg);font:inherit;font-size:12px;padding:3px 12px;border-radius:6px;cursor:pointer}
+.theme button.on{background:var(--segon);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,620px);gap:40px 32px;justify-content:center;max-width:1320px;margin:0 auto}
+figure figcaption{color:var(--mute);font-size:12px;margin-bottom:10px;text-align:center}
+.win{width:620px;height:460px;border-radius:12px;background:var(--win);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;backdrop-filter:blur(30px) saturate(180%)}
+.bar{height:52px;flex:none;background:var(--bar);border-bottom:.5px solid var(--line);display:flex;align-items:center;padding:0 16px;position:relative}
+.lights{display:flex;gap:8px}.lights i{width:12px;height:12px;border-radius:50%;display:block}
+.lights i:nth-child(1){background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.bar b{position:absolute;left:0;right:0;text-align:center;font-weight:600;font-size:13px;pointer-events:none}
+.body{flex:1;display:flex;flex-direction:column;padding:20px 24px;gap:16px;min-height:0}
+.drop{flex:1;border:1.5px dashed var(--line);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--mute)}
+.drop svg{width:36px;height:36px;stroke:var(--mute);fill:none;stroke-width:1.5;margin-bottom:6px}
+.drop strong{color:var(--fg);font-size:15px;font-weight:600}
+.link{color:var(--accent)}
+.list{flex:1;background:var(--card);border-radius:10px;border:.5px solid var(--line);overflow:hidden;min-height:0}
+.row{display:grid;grid-template-columns:20px 1fr 52px 64px 20px;gap:12px;align-items:center;padding:0 14px;height:34px;border-bottom:.5px solid var(--line)}
+.row:last-child{border:0}
+.row .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .m{color:var(--mute);font-variant-numeric:tabular-nums;text-align:right;font-size:12px}
+.chk{width:15px;height:15px;border-radius:4px;background:var(--accent);display:grid;place-items:center}
+.chk:after{content:"";width:4px;height:7px;border:solid #fff;border-width:0 1.8px 1.8px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.x{color:var(--mute);font-size:15px;text-align:center}
+.spin{width:15px;height:15px;border-radius:50%;border:2px solid var(--fill);border-top-color:var(--accent)}
+.ok{width:16px;height:16px;border-radius:50%;background:var(--ok);display:grid;place-items:center}
+.ok:after{content:"";width:4px;height:8px;border:solid #fff;border-width:0 1.8px 1.8px 0;transform:rotate(45deg) translate(-.5px,-1px)}
+.prog{height:4px;border-radius:2px;background:var(--fill);overflow:hidden;grid-column:2/5;margin-top:-4px}
+.prog span{display:block;height:100%;background:var(--accent);border-radius:2px}
+.row.p{height:46px;align-content:center;row-gap:6px;grid-template-rows:auto auto}
+.row.p>*{align-self:center}
+.set{display:flex;flex-direction:column;gap:12px}
+.seg{display:flex;background:var(--seg);border-radius:8px;padding:2px}
+.seg div{flex:1;text-align:center;padding:4px 0;border-radius:6px;font-size:12.5px}
+.seg .on{background:var(--segon);box-shadow:0 1px 2px rgba(0,0,0,.18);font-weight:500}
+.q{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--mute)}
+.q .sl{flex:1;height:4px;border-radius:2px;background:var(--fill);position:relative}
+.q .sl:before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--v);background:var(--accent);border-radius:2px}
+.q .sl:after{content:"";position:absolute;left:var(--v);top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.q .est{color:var(--fg);font-variant-numeric:tabular-nums;min-width:120px;text-align:right}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.out{color:var(--mute);font-size:12px;display:flex;gap:6px;align-items:center}
+.out u{text-decoration:none;color:var(--fg);background:var(--seg);padding:3px 10px;border-radius:6px}
+.btn{font:inherit;font-weight:500;border:0;border-radius:7px;padding:5px 18px;background:var(--seg);color:var(--fg)}
+.btn.pri{background:var(--accent);color:var(--accentfg)}
+.glob{display:flex;flex-direction:column;gap:6px}
+.glob .prog{grid-column:auto;margin:0;height:6px}
+.glob div:first-child{display:flex;justify-content:space-between;color:var(--mute);font-size:12px}
+.done{text-align:center;color:var(--mute);font-size:12px}
+.done b{display:block;color:var(--fg);font-size:15px;font-weight:600;margin-bottom:2px}
+.sub{font-size:11px;color:var(--mute)}
+
+.win.tall{height:560px}
+.cov{width:40px;height:40px;border-radius:6px;flex:none;background:linear-gradient(135deg,#5b8def,#9b5de5);box-shadow:0 0 0 .5px var(--line)}
+.cov.b{background:linear-gradient(135deg,#f6a04d,#e4572e)}
+.cov.none{background:var(--fill);display:grid;place-items:center;color:var(--mute);font-size:16px}
+.cov.xl{width:160px;height:160px;border-radius:8px}
+.ah{display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--fill);border-bottom:.5px solid var(--line)}
+.ah .t{flex:1;min-width:0}.ah .t b{display:block;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ah .t span{color:var(--mute);font-size:12px}
+.pill{font-size:11px;padding:2px 8px;border-radius:10px;white-space:nowrap;background:rgba(40,167,69,.16);color:var(--ok)}
+.pill.w{background:rgba(255,159,10,.18);color:#c77700}
+.pill.e{background:rgba(255,59,48,.16);color:#d70015}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pill.w{color:#ffb340}:root:not([data-theme=light]) .pill.e{color:#ff6961}}
+:root[data-theme=dark] .pill.w{color:#ffb340}:root[data-theme=dark] .pill.e{color:#ff6961}
+.row.t{grid-template-columns:20px 24px 1fr 52px 64px 20px;height:30px}
+.row.t .no{color:var(--mute);font-variant-numeric:tabular-nums;text-align:right;font-size:12px}
+.warn{width:16px;height:16px;border-radius:50%;background:#ff9f0a;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;line-height:1}
+.warn.e{background:#ff3b30}
+.errmsg{grid-column:3/6;color:#d70015;font-size:11.5px;margin-top:-2px}
+:root[data-theme=dark] .errmsg{color:#ff6961}
+.row.er{height:auto;padding:6px 14px;row-gap:2px;grid-template-columns:20px 24px 1fr 52px 64px 20px}
+.retry{color:var(--accent);font-size:12px;text-align:right}
+.fld{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--mute)}
+.inp{background:var(--card);border:.5px solid var(--line);border-radius:6px;padding:4px 8px;color:var(--fg);font-size:13px;box-shadow:inset 0 1px 1px rgba(0,0,0,.05)}
+.inp.edit{border-color:var(--accent);box-shadow:0 0 0 2px rgba(0,122,255,.25)}
+.alb{display:flex;gap:16px}
+.alb .f{flex:1;display:grid;grid-template-columns:1fr 84px;gap:8px;align-content:start}
+.alb .f .fld:first-child{grid-column:1/-1}
+.warnbox{display:flex;gap:8px;align-items:center;background:rgba(255,159,10,.14);border-radius:8px;padding:6px 10px;font-size:12px}
+.warnbox .link{margin-left:auto;white-space:nowrap}
+.row.e2{grid-template-columns:20px 38px 1fr 80px 40px 20px;height:28px}
+.row.e2 .inp{padding:1px 6px;font-size:12.5px}
+.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:var(--seg);border-radius:6px;padding:5px 10px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.win{position:relative}
+.scrim{position:absolute;inset:52px 0 0 0;background:rgba(0,0,0,.28)}
+.sheet{position:absolute;top:52px;left:36px;right:36px;bottom:20px;background:var(--win);backdrop-filter:blur(30px);border-radius:0 0 12px 12px;box-shadow:0 12px 36px rgba(0,0,0,.35),0 0 0 .5px var(--line);display:flex;flex-direction:column;padding:14px 16px;gap:10px;min-height:0}
+.sheet h3{font-size:14px;font-weight:600}
+.sheet .foot{margin-top:auto}
+.cand{display:grid;grid-template-columns:20px 40px 1fr auto;gap:10px;align-items:center;padding:6px 12px;border-bottom:.5px solid var(--line)}
+.cand:last-child{border:0}
+.cand.sel{background:rgba(0,122,255,.12)}
+.cand .t b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cand .t span{color:var(--mute);font-size:11.5px}
+.rad{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--mute)}
+.rad.on{border:4.5px solid var(--accent)}
+.score{font-size:11px;padding:2px 8px;border-radius:10px;font-variant-numeric:tabular-nums;white-space:nowrap;background:rgba(40,167,69,.16);color:var(--ok)}
+.score.m{background:rgba(255,159,10,.18);color:#c77700}
+:root[data-theme=dark] .score.m{color:#ffb340}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .score.m{color:#ffb340}}
+.state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:var(--mute);border:.5px solid var(--line);border-radius:10px;background:var(--card);padding:12px}
+.state strong{color:var(--fg);font-size:14px;font-weight:600}
+.state .spin{width:24px;height:24px;border-width:3px;margin-bottom:6px}
+.state .ico{font-size:26px;margin-bottom:4px}
+.skel{height:10px;border-radius:5px;background:var(--fill)}
+.sk{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;padding:6px 12px;width:100%}
+.sk .cov{background:var(--fill)}
+.sk div div+div{margin-top:6px;width:55%}
+.diff{display:grid;grid-template-columns:20px 1fr 18px 1fr;gap:8px;align-items:center;padding:0 12px;min-height:28px;border-bottom:.5px solid var(--line);font-size:12.5px}
+.diff:last-child{border:0}
+.diff .o{color:var(--mute);text-decoration:line-through;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.diff .nw{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.diff .same{color:var(--mute)}
+.diff .ar{color:var(--mute);text-align:center}
+.fh{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--fill);border-bottom:.5px solid var(--line);font-weight:600;font-size:12px}
+.fh .sub{margin-left:auto;font-weight:400}
+.cmp{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:.5px solid var(--line)}
+.cmp .cov{width:48px;height:48px}
+.btn.dis{opacity:.4}
+.off{display:inline-flex;gap:6px;align-items:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>ToMP3 – Maquettes (FLAC → MP3)</h1>
+  <div class="theme" id="theme"><button data-t="auto" class="on">Auto</button><button data-t="light">Clair</button><button data-t="dark">Sombre</button></div>
+</header>
+
+<div class="grid">
+
+<figure><figcaption>1 · Vide</figcaption>
+<div class="win"><div class="bar"><div class="lights"><i></i><i></i><i></i></div><b>ToMP3</b></div>
+<div class="body">
+  <div class="drop">
+    <svg viewBox="0 0 36 36"><path d="M18 24V6M11 13l7-7 7 7M6 24v4a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2v-4"/></svg>
+    <strong>Déposer des fichiers ou un dossier</strong>
+    <span>FLAC, ou un dossier d’album (sous-dossiers CD1, CD2… inclus)</span>
+    <span><span class="link">Ajouter…</span> <span class="sub">(fichiers ou dossiers)</span></span>
+  </div>
+  <div class="set">
+    <div class="seg"><div>Standard</div><div class="on">Haute</div><div>Maximale</div><div>Personnalisé</div></div>
+    <div class="foot"><div class="out">Dossier de sortie <u>Même dossier ⌄</u></div><button class="btn pri" style="opacity:.4">Convertir</button></div>
+  </div>
+</div></div></figure>
+
+<figure><figcaption>2 · Liste chargée, groupée par album (2 albums détectés)</figcaption>
+<div class="win tall"><div class="bar"><div class="lights"><i></i><i></i><i></i></div><b>ToMP3 — 2 albums · 8 pistes</b></div>
+<div class="body">
+  <div class="list">
+    <div class="ah"><div class="cov"></div><div class="t"><b>Blue Hour</b><span>Nova Quartet · 2019 · 4 pistes</span></div><span class="pill">Tags OK</span></div>
+    <div class="row t"><span class="chk"></span><span class="no">01</span><span class="n">Opening</span><span class="m">3:42</span><span class="m">≈ 5,3 Mo</span><span class="x">×</span></div>
+    <div class="row t"><span class="chk"></span><span class="no">02</span><span class="n">Blue Hour</span><span class="m">4:18</span><span class="m">≈ 6,1 Mo</span><span class="x">×</span></div>
+    <div class="row t"><span class="chk"></span><span class="no">03</span><span class="n">Interlude</span><span class="m">1:56</span><span class="m">≈ 2,8 Mo</span><span class="x">×</span></div>
+    <div class="row t"><span class="chk"></span><span class="no">04</span><span class="n">Finale</span><span class="m">6:07</span><span class="m">≈ 8,7 Mo</span><span class="x">×</span></div>
+    <div class="ah"><div class="cov b"></div><div class="t"><b>Late Trains</b><span>Various Artists · 2021 · 4 pistes</span></div><span class="pill w">⚠ 2 avertissements</span></div>
+    <div class="row t"><span class="chk"></span><span class="no">01</span><span class="n">Departure</span><span class="m">3:10</span><span class="m">≈ 4,5 Mo</span><span class="x">×</span></div>
+    <div class="row t"><span class="chk"></span><span class="no">02</span><span class="n">Platform 9</span><span class="m">2:48</span><span class="m">≈ 3,9 Mo</span><span class="x">×</span></div>
+    <div class="row t"><span class="chk"></span><span class="no">04</span><span class="n">Night Line</span><span class="m">5:02</span><span class="m">≈ 7,2 Mo</span><span class="x">×</span></div>
+    <div class="row t"><span class="chk"></span><span class="no">05</span><span class="n">Terminus</span><span class="m">4:30</span><span class="m">≈ 6,4 Mo</span><span class="x">×</span></div>
+  </div>
+  <div class="sub">⚠ Late Trains : pistes manquantes : 3 · 1 piste sans tags complets · pochette : repli cover.jpg. <span class="link">Aperçu de l’album…</span></div>
+  <div class="warnbox" role="button" tabindex="0" style="cursor:pointer"><span class="warn">!</span><span><b>Late Trains</b> : titres de pistes incomplets. Chercher des métadonnées en ligne ?</span><span class="link">Rechercher en ligne…</span></div>
+  <div class="set">
+    <div class="seg"><div>Standard</div><div class="on">Haute</div><div>Maximale</div><div>Personnalisé</div></div>
+    <div class="foot"><div class="out"><span class="link">Ajouter…</span> · Sortie <u>~/Musique/MP3 ⌄</u></div><button class="btn pri">Convertir 8 pistes</button></div>
+  </div>
+</div></div></figure>
+
+<figure><figcaption>3 · Conversion en cours (vue par album)</figcaption>
+<div class="win"><div class="bar"><div class="lights"><i></i><i></i><i></i></div><b>ToMP3 — Conversion…</b></div>
+<div class="body">
+  <div class="list">
+    <div class="ah"><div class="cov"></div><div class="t"><b>Blue Hour</b><span>Nova Quartet · 2019 · 4 pistes</span></div><span class="pill">2 / 4</span></div>
+    <div class="row t"><span class="ok"></span><span class="no">01</span><span class="n">Opening</span><span class="m">3:42</span><span class="m">100 %</span><span></span></div>
+    <div class="row t"><span class="ok"></span><span class="no">02</span><span class="n">Blue Hour</span><span class="m">4:18</span><span class="m">100 %</span><span></span></div>
+    <div class="row t" style="height:42px;row-gap:4px;grid-template-rows:auto auto;align-content:center"><span class="spin"></span><span class="no">03</span><span class="n">Interlude</span><span class="m">1:56</span><span class="m">64 %</span><span></span><div class="prog" style="grid-column:3/6;margin-top:0"><span style="width:64%"></span></div></div>
+    <div class="row t"><span></span><span class="no">04</span><span class="n" style="color:var(--mute)">Finale</span><span class="m">6:07</span><span class="m">En attente</span><span></span></div>
+    <div class="ah"><div class="cov b"></div><div class="t"><b>Late Trains</b><span>Various Artists · 2021 · 4 pistes</span></div><span class="pill" style="background:var(--fill);color:var(--mute)">En attente</span></div>
+  </div>
+  <div class="glob"><div><span>Total : 2 sur 8</span><span>28 %</span></div><div class="prog"><span style="width:28%"></span></div></div>
+  <div class="foot"><div class="out">Qualité <u>VBR V2 · ≈ 190 kb/s</u></div><button class="btn">Annuler</button></div>
+</div></div></figure>
+
+<figure><figcaption>4 · Terminé (dont une ligne en erreur)</figcaption>
+<div class="win tall"><div class="bar"><div class="lights"><i></i><i></i><i></i></div><b>ToMP3</b></div>
+<div class="body">
+  <div class="list">
+    <div class="ah"><div class="cov"></div><div class="t"><b>Blue Hour</b><span>Nova Quartet · 2019 · 4 pistes</span></div><span class="pill">4 convertis</span></div>
+    <div class="row t"><span class="ok"></span><span class="no">01</span><span class="n">Opening.mp3</span><span class="m">3:42</span><span class="m">5,3 Mo</span><span></span></div>
+    <div class="row t"><span class="ok"></span><span class="no">02</span><span class="n">Blue Hour.mp3</span><span class="m">4:18</span><span class="m">6,1 Mo</span><span></span></div>
+    <div class="row t"><span class="ok"></span><span class="no">03</span><span class="n">Interlude.mp3</span><span class="m">1:56</span><span class="m">2,8 Mo</span><span></span></div>
+    <div class="row t"><span class="ok"></span><span class="no">04</span><span class="n">Finale.mp3</span><span class="m">6:07</span><span class="m">8,7 Mo</span><span></span></div>
+    <div class="ah"><div class="cov b"></div><div class="t"><b>Late Trains</b><span>Various Artists · 2021 · 4 pistes</span></div><span class="pill e">3 / 4 converties</span></div>
+    <div class="row t"><span class="ok"></span><span class="no">01</span><span class="n">Departure.mp3</span><span class="m">3:10</span><span class="m">4,5 Mo</span><span></span></div>
+    <div class="row t"><span class="ok"></span><span class="no">02</span><span class="n">Platform 9.mp3</span><span class="m">2:48</span><span class="m">3,9 Mo</span><span></span></div>
+    <div class="row er"><span class="warn e">!</span><span class="no">04</span><span class="n">Night Line.flac</span><span class="m"></span><span class="retry">Réessayer</span><span></span><span></span><span></span><span class="errmsg">Fichier FLAC corrompu : décodage interrompu à 2:14</span></div>
+    <div class="row t"><span class="ok"></span><span class="no">05</span><span class="n">Terminus.mp3</span><span class="m">4:30</span><span class="m">6,4 Mo</span><span></span></div>
+  </div>
+  <div class="done"><b>7 fichiers convertis · 1 en erreur</b>112,0 Mo → 37,7 Mo</div>
+  <div class="foot"><button class="btn">Nouvelle conversion</button><div style="display:flex;gap:8px"><button class="btn pri">Afficher dans le Finder</button></div></div>
+</div></div></figure>
+
+<figure><figcaption>5 · Aperçu d’album (édition avant conversion)</figcaption>
+<div class="win tall"><div class="bar"><div class="lights"><i></i><i></i><i></i></div><b>Aperçu de l’album</b></div>
+<div class="body">
+  <div class="alb">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div class="cov none xl" role="img" aria-label="Pochette de l’album Late Trains" style="background:linear-gradient(135deg,#f6a04d,#e4572e);color:#fff"><span style="font-size:11px;opacity:.9">cover.jpg</span></div><span class="link" style="font-size:12px">Changer…</span></div>
+    <div class="f">
+      <div class="fld">Titre<span class="inp">Late Trains</span></div>
+      <div class="fld">Artiste de l’album<span class="inp">Various Artists</span></div>
+      <div class="fld">Année<span class="inp edit">2021</span></div>
+      <div class="fld">Genre<span class="inp">Electronic</span></div>
+      <div class="fld" style="justify-content:flex-end"><span style="display:flex;gap:6px;align-items:center;color:var(--fg);font-size:12px"><span class="chk"></span>Compilation</span></div>
+      <div class="sub" style="grid-column:1/-1">4 pistes · 1 disque · 15:30 · ≈ 22,0 Mo</div>
+    </div>
+  </div>
+  <div class="warnbox"><span class="warn">!</span><span>Source : <b>cover.jpg</b> du dossier (pas de pochette dans les FLAC ; 1200 × 1200, APIC redimensionné à 1000 px).</span><span class="link">Choisir…</span></div>
+  <div class="list">
+    <div class="row e2"><span class="chk"></span><span class="inp" style="text-align:center">01</span><span class="inp">Departure</span><span class="m" style="text-align:left">Orbit</span><span class="m">3:10</span><span class="x">⋮</span></div>
+    <div class="row e2"><span class="chk"></span><span class="inp" style="text-align:center">02</span><span class="inp">Platform 9</span><span class="m" style="text-align:left">Kite</span><span class="m">2:48</span><span class="x">⋮</span></div>
+    <div class="row e2"><span class="chk"></span><span class="inp edit" style="text-align:center">04</span><span class="inp">Night Line</span><span class="m" style="text-align:left"><span class="warn">!</span></span><span class="m">5:02</span><span class="x">⋮</span></div>
+    <div class="row e2"><span class="chk"></span><span class="inp" style="text-align:center">05</span><span class="inp">Terminus</span><span class="m" style="text-align:left">Orbit</span><span class="m">4:30</span><span class="x">⋮</span></div>
+  </div>
+  <div class="sub">⚠ Pistes manquantes : 3 · 1 piste sans tags complets (artiste)</div>
+  <div class="warnbox" role="button" tabindex="0" style="cursor:pointer"><span class="warn">!</span><span>Pochette ou titres manquants : <b>proposer des métadonnées en ligne</b> (MusicBrainz). Rien n’est appliqué sans votre accord.</span><span class="link">Rechercher…</span></div>
+  <div class="path">Various Artists/Late Trains (2021)/01 - Orbit - Departure.mp3</div>
+  <div class="foot"><div class="out"><span class="link">Gabarit…</span></div><div style="display:flex;gap:8px"><button class="btn">Rechercher en ligne…</button><button class="btn">Rétablir</button><button class="btn pri">Terminé</button></div></div>
+</div></div></figure>
+
+<figure><figcaption>6 · Résultats en ligne : candidats (score de correspondance)</figcaption>
+<div class="win tall"><div class="bar"><div class="lights"><i></i><i></i><i></i></div><b>Aperçu de l’album</b></div>
+<div class="body" aria-hidden="true">
+  <div class="alb"><div class="cov none xl" style="background:linear-gradient(135deg,#f6a04d,#e4572e)"></div><div class="f"><div class="fld">Titre<span class="inp">Late Trains</span></div><div class="fld">Artiste de l’album<span class="inp">Various Artists</span></div></div></div>
+</div><div class="scrim"></div>
+<div class="sheet" role="dialog" aria-label="Résultats en ligne">
+<h3>Résultats en ligne</h3><div class="sub">Envoi : artiste, album, nombre de pistes et année uniquement (texte). Aucun audio, chemin ni nom de fichier.</div>
+<div class="list" style="flex:none">
+<div class="cand sel" aria-label="Late Trains, Various Artists, 5 pistes, score 96 pour cent, meilleure correspondance"><span class="rad on"></span><div class="cov" style="background:linear-gradient(135deg,#f6a04d,#e4572e)"></div><div class="t"><b>Late Trains</b><span>Various Artists · 2021 · 5 pistes · FR · Night Label · Official · <b style="display:inline;color:var(--ok);font-weight:600">Meilleure correspondance</b></span></div><span class="score">96 %</span></div>
+<div class="cand"><span class="rad"></span><div class="cov" style="background:linear-gradient(135deg,#5b8def,#9b5de5)"></div><div class="t"><b>Late Trains (Deluxe)</b><span>Various Artists · 2022 · 9 pistes · DE · Rail Records</span></div><span class="score">81 %</span></div>
+<div class="cand"><span class="rad"></span><div class="cov" style="background:linear-gradient(135deg,#43c6ac,#191654)"></div><div class="t"><b>Late Trains EP</b><span>Orbit · 2020 · 3 pistes · GB · Kite Music</span></div><span class="score m">54 %</span></div>
+</div>
+<div class="sub">Requête : Various Artists · Late Trains · 5 pistes <span class="link">Relancer</span></div>
+<div class="sub">Données MusicBrainz, pochettes Cover Art Archive · <span class="link">Réglages en ligne…</span></div>
+<div class="foot"><span></span><div style="display:flex;gap:8px"><button class="btn">Annuler</button><button class="btn pri">Voir les différences…</button></div></div>
+</div></div></figure>
+<figure><figcaption>7 · Résultats en ligne : chargement</figcaption>
+<div class="win tall"><div class="bar"><div class="lights"><i></i><i></i><i></i></div><b>Aperçu de l’album</b></div>
+<div class="body" aria-hidden="true">
+  <div class="alb"><div class="cov none xl" style="background:linear-gradient(135deg,#f6a04d,#e4572e)"></div><div class="f"><div class="fld">Titre<span class="inp">Late Trains</span></div><div class="fld">Artiste de l’album<span class="inp">Various Artists</span></div></div></div>
+</div><div class="scrim"></div>
+<div class="sheet" role="dialog" aria-label="Résultats en ligne">
+<h3>Résultats en ligne</h3><div class="sub">Envoi : artiste, album, nombre de pistes et année uniquement (texte). Aucun audio, chemin ni nom de fichier.</div>
+<div class="state" style="align-items:stretch;justify-content:flex-start;gap:0;padding:6px 0"><div style="display:flex;align-items:center;gap:8px;justify-content:center;padding:6px;color:var(--fg)"><span class="spin"></span>Recherche sur MusicBrainz…</div>
+<div class="sk"><div class="cov"></div><div><div class="skel"></div><div class="skel"></div></div></div>
+<div class="sk"><div class="cov"></div><div><div class="skel"></div><div class="skel"></div></div></div>
+<div class="sk"><div class="cov"></div><div><div class="skel"></div><div class="skel"></div></div></div></div>
+<div class="foot"><span></span><button class="btn">Annuler</button></div>
+</div></div></figure>
+<figure><figcaption>8 · Résultats en ligne : aucune correspondance</figcaption>
+<div class="win tall"><div class="bar"><div class="lights"><i></i><i></i><i></i></div><b>Aperçu de l’album</b></div>
+<div class="body" aria-hidden="true">
+  <div class="alb"><div class="cov none xl" style="background:linear-gradient(135deg,#f6a04d,#e4572e)"></div><div class="f"><div class="fld">Titre<span class="inp">Late Trains</span></div><div class="fld">Artiste de l’album<span class="inp">Various Artists</span></div></div></div>
+</div><div class="scrim"></div>
+<div class="sheet" role="dialog" aria-label="Résultats en ligne">
+<h3>Résultats en ligne</h3>
+<div class="state"><div class="ico">⌕</div><strong>Aucune correspondance</strong><span>Aucun album ne correspond à « Late Trains — Various Artists » (2 relances sans résultat). Modifiez l’artiste, l’album ou le nombre de pistes.</span><span class="link">Modifier la recherche…</span></div>
+<div class="foot"><span class="link">Relancer</span><button class="btn pri">Fermer</button></div>
+</div></div></figure>
+<figure><figcaption>9 · Résultats en ligne : hors ligne</figcaption>
+<div class="win tall"><div class="bar"><div class="lights"><i></i><i></i><i></i></div><b>Aperçu de l’album</b></div>
+<div class="body" aria-hidden="true">
+  <div class="alb"><div class="cov none xl" style="background:linear-gradient(135deg,#f6a04d,#e4572e)"></div><div class="f"><div class="fld">Titre<span class="inp">Late Trains</span></div><div class="fld">Artiste de l’album<span class="inp">Various Artists</span></div></div></div>
+</div><div class="scrim"></div>
+<div class="sheet" role="dialog" aria-label="Résultats en ligne">
+<h3>Résultats en ligne</h3>
+<div class="state"><div class="ico">⚠</div><strong>Hors ligne</strong><span>Hors ligne : la recherche en ligne est indisponible. La conversion reste possible.</span><span class="sub">La recherche reprendra au retour du réseau. Réglages › Métadonnées en ligne.</span></div>
+<div class="foot"><button class="btn" disabled>Relancer</button><button class="btn pri">Fermer</button></div>
+</div></div></figure>
+<figure><figcaption>10 · Avant / après : diff par champ, Appliquer / Annuler</figcaption>
+<div class="win tall"><div class="bar"><div class="lights"><i></i><i></i><i></i></div><b>Aperçu de l’album</b></div>
+<div class="body" aria-hidden="true">
+  <div class="alb"><div class="cov none xl" style="background:linear-gradient(135deg,#f6a04d,#e4572e)"></div><div class="f"><div class="fld">Titre<span class="inp">Late Trains</span></div><div class="fld">Artiste de l’album<span class="inp">Various Artists</span></div></div></div>
+</div><div class="scrim"></div>
+<div class="sheet" role="dialog" aria-label="Résultats en ligne">
+<h3>Appliquer les changements ?</h3>
+<div class="list" style="overflow:auto">
+<div class="fh"><span class="chk"></span>Pochette<span class="sub">1000 × 1000 · Cover Art Archive</span></div>
+<div class="cmp"><div class="cov b" style="width:48px;height:48px"></div><span>cover.jpg (1200 × 1200)</span><span class="ar">→</span><div class="cov" style="width:48px;height:48px;background:linear-gradient(135deg,#f6a04d,#e4572e)"></div><span>Pochette en ligne</span></div>
+<div class="fh"><span class="chk"></span>Titres des pistes<span class="sub">ancien → nouveau</span></div>
+<div class="diff"><span class="chk" style="background:var(--fill)"></span><span class="o">Departure</span><span class="ar">→</span><span class="nw">Departure (Radio Edit)</span></div>
+<div class="diff"><span class="chk" style="background:var(--fill)"></span><span class="o">Platform 9</span><span class="ar">→</span><span class="nw">Platform Nine</span></div>
+<div class="diff"><span class="chk" style=""></span><span class="o">Piste 04</span><span class="ar">→</span><span class="nw">Night Line</span></div>
+<div class="diff"><span class="chk" style=""></span><span class="same">Terminus</span><span class="ar">→</span><span class="same">Terminus</span></div>
+<div class="fh"><span class="chk"></span>Année<span class="sub">2021 → 2021</span></div>
+<div class="fh"><span class="chk"></span>Identifiants MusicBrainz<span class="sub">album, artistes, pistes (TXXX, UFID)</span></div>
+<div class="fh"><span class="chk" style="background:var(--fill)"></span>Genre<span class="sub">Electronic → (non fourni, décoché)</span></div>
+</div>
+<div class="sub">Rien n’est écrit tant que vous n’avez pas cliqué sur Appliquer. Décochez un champ pour le conserver.</div>
+<div class="foot"><span class="link">← Retour aux résultats</span><div style="display:flex;gap:8px"><button class="btn">Annuler</button><button class="btn pri">Appliquer</button></div></div>
+</div></div></figure>
+
+</div>
+<script>
+const r=document.documentElement,b=document.querySelectorAll('#theme button');
+b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.classList.toggle('on',y===x));x.dataset.t==='auto'?r.removeAttribute('data-theme'):r.dataset.theme=x.dataset.t});
+</script>
+</body>
+</html>

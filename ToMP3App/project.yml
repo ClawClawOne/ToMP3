@@ -1,0 +1,59 @@
+name: ToMP3
+options:
+  bundleIdPrefix: com.xjim
+  deploymentTarget:
+    macOS: "14.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    ARCHS: arm64
+    ONLY_ACTIVE_ARCH: YES
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    HEADER_SEARCH_PATHS: /opt/homebrew/include
+    LIBRARY_SEARCH_PATHS: /opt/homebrew/lib
+targets:
+  ToMP3:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.xjim.ToMP3
+        PRODUCT_NAME: ToMP3
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: ToMP3
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.music
+        INFOPLIST_KEY_NSHumanReadableCopyright: ""
+        SWIFT_OBJC_BRIDGING_HEADER: Sources/ToMP3-Bridging-Header.h
+        LIBRARY_SEARCH_PATHS: /opt/homebrew/lib
+        HEADER_SEARCH_PATHS: /opt/homebrew/include
+        OTHER_LDFLAGS: "/opt/homebrew/lib/libmp3lame.a /opt/homebrew/lib/libmpg123.a /opt/homebrew/lib/libFLAC.a /opt/homebrew/lib/libogg.a"
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_OUTGOING_NETWORK_CONNECTIONS: YES
+        CODE_SIGN_ENTITLEMENTS: ""
+  ToMP3Tests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: ToMP3
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.xjim.ToMP3Tests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/ToMP3.app/Contents/MacOS/ToMP3
+        BUNDLE_LOADER: $(TEST_HOST)
+schemes:
+  ToMP3:
+    build:
+      targets:
+        ToMP3: all
+    test:
+      targets: [ToMP3Tests]
