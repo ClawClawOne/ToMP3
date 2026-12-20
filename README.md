@@ -44,4 +44,6 @@ ToMP3.app/Contents/MacOS/ToMP3 --headless <dossier> <sortie> [standard|high|max]
 
 ## Licence
 
-Aucune licence n'est définie pour l'instant. LAME (LGPL 2.1) et libFLAC (BSD) sont des dépendances tierces.
+Code sous licence [MIT](LICENSE) : tout le monde peut l'utiliser, le modifier et le redistribuer.
+
+Dépendances tierces, non incluses dans le dépôt : LAME (LGPL 2.1) et libFLAC (BSD). Si tu distribues un binaire qui les lie statiquement, respecte leurs licences (la LGPL de LAME demande notamment de permettre le remplacement de la bibliothèque).
